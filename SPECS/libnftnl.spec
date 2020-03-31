@@ -1,5 +1,5 @@
 %define rpmversion 1.0.8
-%define specrelease 1%{?dist}
+%define specrelease 3%{?dist}
 
 Name:           libnftnl
 Version:        %{rpmversion}
@@ -14,6 +14,12 @@ BuildRequires:  libtool
 BuildRequires:  libmnl-devel
 #BuildRequires:  mxml-devel
 BuildRequires:  jansson-devel
+Patch0:             0001-data_reg-Add-a-missing-break-in-nftnl_data_reg_snpri.patch
+Patch1:             0002-gen-Remove-a-pointless-call-to-mnl_nlmsg_get_payload.patch
+Patch2:             0003-object-Avoid-returning-garbage-in-nftnl_obj_do_parse.patch
+Patch3:             0004-ruleset-Avoid-reading-garbage-in-nftnl_ruleset_cb.patch
+Patch4:             0005-set_elem-Don-t-return-garbage-in-nftnl_set_elems_par.patch
+Patch5:             0006-trace-Check-return-value-of-mnl_attr_parse_nested.patch
 
 %description
 A library for low-level interaction with nftables Netlink's API over libmnl.
@@ -60,6 +66,17 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %{_includedir}/libnftnl
 
 %changelog
+* Thu Aug 22 2019 Phil Sutter <psutter@redhat.com> [1.0.8-3.el7]
+- Rebuild for build system fixes (Phil Sutter) [1510538]
+
+* Mon Jul 22 2019 Phil Sutter <psutter@redhat.com> [1.0.8-2.el7]
+- trace: Check return value of mnl_attr_parse_nested() (Phil Sutter) [1510538]
+- set_elem: Don't return garbage in nftnl_set_elems_parse() (Phil Sutter) [1510538]
+- ruleset: Avoid reading garbage in nftnl_ruleset_cb() (Phil Sutter) [1510538]
+- object: Avoid returning garbage in nftnl_obj_do_parse() (Phil Sutter) [1510538]
+- gen: Remove a pointless call to mnl_nlmsg_get_payload() (Phil Sutter) [1510538]
+- data_reg: Add a missing break in nftnl_data_reg_snprintf (Phil Sutter) [1510538]
+
 * Fri Oct 13 2017 Phil Sutter <psutter@redhat.com> [1.0.8-1.el7]
 - Rebase onto upstream version 1.0.8 (Phil Sutter) [1472260]
 
