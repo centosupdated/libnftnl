@@ -1,5 +1,5 @@
 %define rpmversion 1.1.5
-%define specrelease 2%{?dist}
+%define specrelease 4%{?dist}
 
 Name:           libnftnl
 Version:        %{rpmversion}
@@ -17,6 +17,10 @@ Patch1:             0002-flowtable-Fix-memleak-in-error-path-of-nftnl_flowtab.pa
 Patch2:             0003-chain-Fix-memleak-in-error-path-of-nftnl_chain_parse.patch
 Patch3:             0004-flowtable-Correctly-check-realloc-call.patch
 Patch4:             0005-chain-Correctly-check-realloc-call.patch
+Patch5:             0006-include-resync-nf_tables.h-cache-copy.patch
+Patch6:             0007-set-Add-support-for-NFTA_SET_DESC_CONCAT-attributes.patch
+Patch7:             0008-set_elem-Introduce-support-for-NFTNL_SET_ELEM_KEY_EN.patch
+Patch8:             0009-src-Fix-for-reading-garbage-in-nftnl_chain-getters.patch
 
 %description
 A library for low-level interaction with nftables Netlink's API over libmnl.
@@ -63,6 +67,14 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %{_includedir}/libnftnl
 
 %changelog
+* Wed Feb 19 2020 Phil Sutter <psutter@redhat.com> [1.1.5-4.el8]
+- src: Fix for reading garbage in nftnl_chain getters (Phil Sutter) [1758673]
+
+* Fri Feb 14 2020 Phil Sutter <psutter@redhat.com> [1.1.5-3.el8]
+- set_elem: Introduce support for NFTNL_SET_ELEM_KEY_END (Phil Sutter) [1795223]
+- set: Add support for NFTA_SET_DESC_CONCAT attributes (Phil Sutter) [1795223]
+- include: resync nf_tables.h cache copy (Phil Sutter) [1795223]
+
 * Fri Dec 06 2019 Phil Sutter <psutter@redhat.com> [1.1.5-2.el8]
 - chain: Correctly check realloc() call (Phil Sutter) [1778952]
 - flowtable: Correctly check realloc() call (Phil Sutter) [1778952]
