@@ -1,9 +1,9 @@
 %define rpmversion 1.1.5
-%define specrelease 4%{?dist}
+%define specrelease 5
 
 Name:           libnftnl
 Version:        %{rpmversion}
-Release:        %{specrelease}%{?buildid}
+Release:        %{specrelease}%{?dist}
 Summary:        Library for low-level interaction with nftables Netlink's API over libmnl
 License:        GPLv2+
 URL:            http://netfilter.org/projects/libnftnl/
@@ -21,6 +21,9 @@ Patch5:             0006-include-resync-nf_tables.h-cache-copy.patch
 Patch6:             0007-set-Add-support-for-NFTA_SET_DESC_CONCAT-attributes.patch
 Patch7:             0008-set_elem-Introduce-support-for-NFTNL_SET_ELEM_KEY_EN.patch
 Patch8:             0009-src-Fix-for-reading-garbage-in-nftnl_chain-getters.patch
+Patch9:             0010-set_elem-missing-set-and-build-for-NFTNL_SET_ELEM_EX.patch
+Patch10:            0011-expr-dynset-release-stateful-expression-from-.free-p.patch
+Patch11:            0012-set-expose-nftnl_set_elem_nlmsg_build.patch
 
 %description
 A library for low-level interaction with nftables Netlink's API over libmnl.
@@ -67,6 +70,11 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %{_includedir}/libnftnl
 
 %changelog
+* Fri Jan 21 2022 Phil Sutter <psutter@redhat.com> [1.1.5-5.el8]
+- set: expose nftnl_set_elem_nlmsg_build() (Phil Sutter) [2040754]
+- expr: dynset: release stateful expression from .free path (Phil Sutter) [2040478]
+- set_elem: missing set and build for NFTNL_SET_ELEM_EXPR (Phil Sutter) [2040478]
+
 * Wed Feb 19 2020 Phil Sutter <psutter@redhat.com> [1.1.5-4.el8]
 - src: Fix for reading garbage in nftnl_chain getters (Phil Sutter) [1758673]
 
